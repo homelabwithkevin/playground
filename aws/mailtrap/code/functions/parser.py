@@ -5,7 +5,9 @@ from functions import utils
 def parse_newsletter_csv_pandas(source_csv, bucket, newsletter_date):
     entries = []
     df = pd.read_csv(source_csv)
-    df['cdn_photo'] = df['cdn_photo'].astype(str)
+    df['cdn_photo'] = df['cdn_photo'].fillna('').astype(str) # Claude
+
+    uploaded = False
 
     for index, row in df.iterrows():
         order = row['order']
@@ -14,16 +16,7 @@ def parse_newsletter_csv_pandas(source_csv, bucket, newsletter_date):
         title = row['title']
         description = row['description']
 
-        entries.append({
-            'order': order,
-            'photo': photo,
-            'cdn_photo': cdn_photo,
-            'title': title,
-            'description': description
-        })
-
-        # if not isinstance(cdn_photo, str):
-        if pd.isna(cdn_photo) or not str(cdn_photo).strip():
+        if not cdn_photo.strip():
             extension = photo.split('.')[-1]
             cdn_file = f'{utils.randomword()}.{extension}'
             cdn_path = f'cdn/{newsletter_date}-newsletter/{cdn_file}'
@@ -32,12 +25,22 @@ def parse_newsletter_csv_pandas(source_csv, bucket, newsletter_date):
                 df.at[index, 'cdn_photo'] = cdn_path
                 print(f'Uploading {photo} to S3 CDN: {cdn_path}')
                 utils.upload_file(bucket, photo, cdn_path)
+                uploaded = True
             except Exception as e:
                 print(f'Failed to set cdn_photo: {e}')
                 return
 
-    if not isinstance(cdn_photo, str):
-        df.to_csv(f'{source_csv}', index=False)
+        entries.append({
+            'order': order,
+            'photo': photo,
+            'cdn_photo': df.at[index, 'cdn_photo'],
+            'title': title,
+            'description': description
+        })
+
+    if uploaded:
+        df.to_csv(source_csv, index=False)
+        print(f'Saved {source_csv} with new CDN paths')
     else:
         print(f'Photos already uploaded to CDN')
 
