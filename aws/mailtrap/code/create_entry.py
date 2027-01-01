@@ -13,28 +13,19 @@ htmx_version = "2.0.2"
 newsletter_date = utils.today_newsletter()
 newsletter = f"cdn/{newsletter_date}-newsletter"
 
+last_newsletter_date = "2026-12-26"
+last_newsletter_best = f"{cloudfront}/cdn/2026-12-26-newsletter/ochrtrytwu.jpg"
+
 opening_entry = f"""
-<p>
-    This week it's been warming up in my area. Ginger has been enjoying the porch (from inside).
-</p>
-</br>
+<p>Happy New Year everyone. Ginger and I partied hard...</p>
 
-<p>
-    She has also started figuring out that I store pasta and other dry goods in a cupboard. She figured out how to open the cupboard. I heard her meowing one day and turns out she got stuck! I'll have to get a child-proof lock for her the next time I'm at the store. What a smart kitty!
-</p>
-</br>
+<p>Here's last week's voting results: <a href="{base_url}/vote?newsletter={last_newsletter_date}&utm_source=newsletter" target="_blank">here</a>.</p>
 
-<p>
-    Here's last week's voting results: <a href="{base_url}/vote?newsletter=2025-03-08&utm_source=newsletter" target="_blank">here</a>.
-</p>
-</br>
+<p>And here's my favorite photo from last week.</p>
 
-<p>
-    And here's my favorite photo from last week.
-    <div class="grid grid-cols grid-cols-2 space-x-3 mb-4">
-        <img src="https://d5m8h4cywoih5.cloudfront.net/cdn/2025-03-08-newsletter/nvkcrdahzw.jpg">
-    </div>
-</p>
+<div class="grid grid-cols-2 gap-3 mb-4">
+    <img src="{last_newsletter_best}">
+</div>
 """
 
 # Backup the source CSV before parsing
