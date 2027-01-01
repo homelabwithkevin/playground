@@ -10,7 +10,9 @@ bucket_name = "hlb-mailtrap-s3-prod"
 cloudfront = "https://d5m8h4cywoih5.cloudfront.net"
 base_url = "https://ginger.homelabwithkevin.com"
 htmx_version = "2.0.2"
-newsletter_date = utils.today_newsletter()
+newsletter_date = '2027-01-02'
+word_date = 'January 2nd, 2027'
+source_csv = f'{newsletter_date}.csv'
 
 last_newsletter_date = "2026-12-26"
 last_newsletter_best = f"{cloudfront}/cdn/2026-12-26-newsletter/ochrtrytwu.jpg"
