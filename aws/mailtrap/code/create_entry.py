@@ -30,7 +30,7 @@ opening_entry = f"""
 
 # Backup the source CSV before parsing
 if os.path.exists(source_csv):
-    print(f'Backing up original CSV.')
+    print(f'Backing up original CSV...')
     shutil.copy(source_csv, f"{source_csv}.org")
 
 # Parse CSV and upload to CDN
