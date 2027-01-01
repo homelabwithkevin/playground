@@ -2,7 +2,7 @@ import boto3
 import os
 import shutil
 
-from functions import utils, parser
+from functions import utils, parser, newsletter
 
 client = boto3.client("s3")
 
@@ -11,7 +11,6 @@ cloudfront = "https://d5m8h4cywoih5.cloudfront.net"
 base_url = "https://ginger.homelabwithkevin.com"
 htmx_version = "2.0.2"
 newsletter_date = utils.today_newsletter()
-newsletter = f"cdn/{newsletter_date}-newsletter"
 
 last_newsletter_date = "2026-12-26"
 last_newsletter_best = f"{cloudfront}/cdn/2026-12-26-newsletter/ochrtrytwu.jpg"
@@ -37,12 +36,13 @@ if os.path.exists(source_csv):
 entries = parser.parse_newsletter_csv_pandas(source_csv, bucket_name, newsletter_date)
 
 # Create
-newsletter_html_content = create_newsletter(entries, word_date, opening_entry)
-maizzle_newsletter_html_content = create_newsletter_maizzle(entries, word_date, opening_entry)
+newsletter_html_content = newsletter.create(entries, word_date, opening_entry)
+maizzle_newsletter_html_content = newsletter.create_maizzle(entries, word_date, opening_entry)
 
 # Upload
 complete_newsletter = "newsletter.html"
-cdn_complete_newsletter = f"{newsletter}/newsletter.html"
+cdn_complete_newsletter = f"cdn/{newsletter_date}-newsletter/newsletter.html"
+
 # utils.upload_file(bucket_name, complete_newsletter, cdn_complete_newsletter, "text/html")
 
 # Have to convert tailwind to inline styles
