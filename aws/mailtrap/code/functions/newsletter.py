@@ -1,4 +1,4 @@
-def create(entries, date, first_entry):
+def create(entries, date, first_entry, base_url, htmx_version, newsletter_date, cloudfront):
     posts = ""
     header = f"""
     <html>
@@ -70,7 +70,7 @@ def create(entries, date, first_entry):
     print(f"Created newsletter!")
     return content_newsletter
 
-def create_maizzle(entries, date, first_entry):
+def create_maizzle(entries, date, first_entry, base_url, newsletter_date, cloudfront):
     posts = ""
     header = f"""
 <x-main>

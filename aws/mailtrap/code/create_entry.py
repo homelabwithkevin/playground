@@ -38,8 +38,8 @@ if os.path.exists(source_csv):
 entries = parser.parse_newsletter_csv_pandas(source_csv, bucket_name, newsletter_date)
 
 # Create
-newsletter_html_content = newsletter.create(entries, word_date, opening_entry)
-maizzle_newsletter_html_content = newsletter.create_maizzle(entries, word_date, opening_entry)
+newsletter_html_content = newsletter.create(entries, word_date, opening_entry, base_url, htmx_version, newsletter_date, cloudfront)
+maizzle_newsletter_html_content = newsletter.create_maizzle(entries, word_date, opening_entry, base_url, newsletter_date, cloudfront)
 
 # Upload
 complete_newsletter = "newsletter.html"
